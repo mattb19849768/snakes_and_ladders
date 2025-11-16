@@ -1,253 +1,189 @@
-:root{
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --accent: #0b6cff;
-  --muted: #666;
-  --token-size: 24px;
-  --gap: 12px;
-  --pad: 16px;
-}
-
-*{box-sizing:border-box;font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:#111;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-
-.container{
-  max-width:1100px;
-  margin:20px auto;
-  padding:10px;
-}
-
-h1{
-  text-align:center;
-  margin:6px 0 18px;
-  font-size:1.8rem;
-}
-
-.card{
-  background:var(--card);
-  border-radius:10px;
-  padding:var(--pad);
-  box-shadow: 0 6px 18px rgba(10,20,40,0.06);
-  margin-bottom:16px;
-}
-
-.row{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-
-label{font-weight:600;}
-select, input[type="text"]{
-  padding:8px 10px;
-  border-radius:6px;
-  border:1px solid #ddd;
-  min-width:120px;
-}
-
-.btn{
-  padding:8px 12px;
-  border-radius:8px;
-  border:1px solid #cfd8e3;
-  background:transparent;
-  cursor:pointer;
-}
-.btn.primary{
-  background:var(--accent);
-  color:white;
-  border-color:transparent;
-}
-
-.player-inputs input{
-  width:100%;
-  max-width:260px;
-}
-
-.board-wrap{
-  position:relative;
-  width:100%;
-  /* shrink on narrow screens but keep square aspect */
-  max-width:720px; /* for large screens */
-  margin:0 auto;
-}
-
-/* board image */
-.board-wrap img{
-  width:100%;
-  height:auto;
-  display:block;
-  border-radius:8px;
-}
-
-/* overlay canvas exactly the same size as image */
-#boardCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none; /* clicks go to page normally; interactions are through buttons */
-}
-
-/* layout: board left, controls right on wide screens */
-@media (min-width: 900px){
-  #gameArea{
-    display:flex;
-    gap:16px;
-    align-items:flex-start;
-  }
-  .board-wrap{flex:1}
-  .controls{
-    width:320px;
-  }
-}
-
-/* stacked on small screens (iPad portrait) */
-@media (max-width:899px){
-  #gameArea{
-    display:block;
-  }
-  .controls{
-    margin-top:12px;
-  }
-}
-
-.controls .turnInfo{
-  font-weight:700;
-  margin-bottom:10px;
-}
-.diceSection{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  margin-bottom:12px;
-}
-
-.dice{
-  width:72px;
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.4rem;
-  border-radius:10px;
-  border:1px solid #ddd;
-  background:#fff;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-}
-
-.scoreboard{
-  margin-top:10px;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
-.scoreboard .player-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:6px 8px;
-  border-radius:8px;
-  border:1px solid #eee;
-  background:#fafafa;
-}
-
-.token-dot{
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  display:inline-block;
-  border:2px solid #fff;
-  flex:0 0 20px;
-}
-
-/* small helper */
-.small-note{font-size:12px;color:var(--muted);margin-top:8px;}
-
-/* === Winner Modal Styles === */
-#winnerModal {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
+/* General */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background: #f0f4f8;
+  display: flex;
   justify-content: center;
-  background: rgba(0,0,0,0.55);
-  z-index: 9999;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Homepage */
+#homepage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 20px;
 }
 
-#winnerModal .modal-box {
-  background: linear-gradient(180deg, #ffffff, #f9f9f9 80%);
-  padding: 28px 36px;
-  border-radius: 14px;
-  max-width: 420px;
+.home-container {
   width: 100%;
+  max-width: 420px;
+  background: #ffffffdd;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
   text-align: center;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
-  border: 3px solid #ffd60a;
-  animation: popIn 0.35s ease;
+  backdrop-filter: blur(6px);
 }
 
-#winnerModal h2 {
-  font-size: 1.8rem;
-  margin-top: 0;
+.home-container h1 {
+  margin-bottom: 15px;
   color: #1d3557;
 }
 
-#winnerModal ol {
-  list-style: none;
-  padding: 0;
-  margin: 15px 0 20px;
-}
-
-#winnerModal li {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  background: #f4f4f4;
+#playerInputs input {
+  width: 70%;
+  padding: 8px;
+  margin: 6px 0;
   border-radius: 8px;
-  margin-bottom: 8px;
-  padding: 8px 10px;
-  font-weight: 600;
-  font-size: 1rem;
+  border: 1px solid #aaa;
 }
 
-#winnerModal li .rank-medal {
-  font-size: 1.3rem;
-  flex: 0 0 26px;
+.home-buttons-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
 }
 
-#winnerModal li .player-name {
-  flex: 1;
-  text-align: left;
-}
-
-#winnerModal button {
-  font-size: 1rem;
-  padding: 10px 18px;
+.home-buttons-row button {
+  padding: 10px 14px;
   border-radius: 8px;
   border: none;
-  background: #457b9d;
-  color: #fff;
+  font-weight: bold;
   cursor: pointer;
-  transition: background 0.2s ease;
-}
-#winnerModal button:hover {
-  background: #1d3557;
+  min-width: 120px;
+  transition: 0.2s ease;
 }
 
-@keyframes popIn {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+#startGameBtn { background: #457b9d; color: #fff; }
+#startGameBtn:hover { background: #1d3557; }
+
+#gameHubBtn { background: #ffb703; color: #1d3557; }
+#gameHubBtn:hover { background: #fb8500; }
+
+/* Game Page */
+#gameAreaContainer {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 20px;
 }
 
+#boardCanvas {
+  flex: 1 1 auto;
+  max-width: 600px;
+  min-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#controlsAside {
+  flex: 0 0 30%;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#homeBtn, #rollBtn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#homeBtn { background: #ffb703; color: #1d3557; }
+#homeBtn:hover { background: #fb8500; }
+
+#rollBtn { background: #457b9d; color: #fff; }
+#rollBtn:hover { background: #1d3557; }
+
+#scoreboard {
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+.player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.token-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Dice face */
+.dice-face {
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+  justify-items: center;
+  align-items: center;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+.dice-dot {
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+}
+
+/* Modal */
+#winnerModal {
+  display: none;
+  position: fixed;
+  inset:0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 320px;
+}
+
+/* --- Footer --- */
+footer {
+  margin-top: 3rem;
+  color: #000000;
+  font-size: 1.0rem;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* space between logo and text */
+}
+
+.footer-logo {
+  width: 20px;      /* tiny size */
+  height: auto;
+  vertical-align: middle;
+}

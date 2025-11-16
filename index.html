@@ -1,55 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Snakes & Ladders — 4 Player</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snakes & Ladders</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
+
+<!-- HOMEPAGE -->
+<div id="homepage">
+  <div class="home-container">
     <h1>Snakes & Ladders</h1>
 
-    <section id="setup" class="card">
-      <div class="row">
-        <label for="numPlayers">Number of players</label>
-        <select id="numPlayers">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-        </select>
-        <button id="setPlayersBtn" class="btn">Set Players</button>
+    <label for="numPlayers">Number of Players</label><br><br>
+    <select id="numPlayers">
+      <option value="2">2 Players</option>
+      <option value="3">3 Players</option>
+      <option value="4">4 Players</option>
+    </select>
+<br><br>
+    <div id="playerInputs"></div>
+
+    <div class="home-buttons-row">
+      <button id="startGameBtn">Start Game</button>
+      <button id="gameHubBtn" onclick="window.location.href='https://mattb19849768.github.io/Game-hub/'">Game Hub</button>
+    </div>
+		<footer>
+  <img src="images/logo.png" alt="Game Hub Logo" class="footer-logo" />
+  © 2025 Daddy — Hosted on GitHub Pages
+</footer>
+  </div>
+</div>
+
+<!-- GAME PAGE -->
+<div id="gamePage" style="display:none;">
+
+	      <div class="home-buttons-row">
+		        <div class="pull-left"<h1>Snakes & Ladders</h1></div>
+            <button id="homeBtn">🏠 Home</button>
+    </div>
+  <div id="gameAreaContainer">
+
+    <canvas id="boardCanvas"></canvas>
+    <aside id="controlsAside">
+      <div id="turnInfoContainer">
+        <p id="turnInfo"></p>
+        <button id="rollBtn">Roll Dice</button>
+        <div id="diceDisplay" class="dice-face"></div>
       </div>
+      <div id="scoreboard"></div>
+    </aside>
 
-      <div id="playerInputs" class="player-inputs"></div>
+  </div>
+  			<footer>
+  <img src="images/logo.png" alt="Game Hub Logo" class="footer-logo" />
+  © 2025 Daddy — Hosted on GitHub Pages
+</footer>
+</div>
 
-      <div class="row">
-        <button id="startGameBtn" class="btn primary" style="display:none;">Start Game</button>
-      </div>
-    </section>
 
-    <section id="gameArea" class="card" style="display:none;">
-      <div class="board-wrap">
-        <!-- Board image as background; canvas overlays to draw tokens + grid if needed -->
-        <img id="boardImg" src="images/board.jpeg" alt="Snakes & Ladders board">
-        <canvas id="boardCanvas" aria-hidden="true"></canvas>
-      </div>
 
-      <aside class="controls">
-        <div class="turnInfo" id="turnInfo">Turn: —</div>
-        <div class="diceSection">
-          <div id="diceDisplay" class="dice">—</div>
-          <button id="rollBtn" class="btn primary">Roll Dice</button>
-        </div>
 
-        <div id="scoreboard" class="scoreboard"></div>
-
-        <div class="small-note">Tap / Click and use landscape on iPad for best layout.</div>
-      </aside>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
